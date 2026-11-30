@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuickBite Expansion Command Center</title>
+<style>
+:root{--bg:#07111f;--card:#102039;--line:#29415f;--text:#f2f7ff;--muted:#9bb0c8;--cyan:#36d7ff;--green:#45e0a2;--gold:#ffd166;--red:#ff7180;--purple:#a58cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#1a3b60 0,#07111f 45%);color:var(--text);font:14px Inter,Segoe UI,Arial,sans-serif}.app{max-width:1450px;margin:auto;padding:25px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.brand{display:flex;gap:12px;align-items:center}.logo{width:45px;height:45px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--purple));color:#07111f;font-weight:900;font-size:20px;display:grid;place-items:center}h1{margin:0;font-size:24px}h2{font-size:16px;margin:0 0 4px}.sub,.desc{color:var(--muted);font-size:12px}.actions{display:flex;gap:9px;align-items:center}.status{padding:8px 11px;border-radius:20px;color:var(--green);background:#0d3029;border:1px solid #22634e;font-size:11px}button,select{background:#0d1a2c;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer}button:hover{border-color:var(--cyan);color:var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{background:linear-gradient(145deg,rgba(20,41,69,.96),rgba(10,23,41,.96));border:1px solid var(--line);border-radius:15px;padding:17px;box-shadow:0 10px 28px #0003}.kpi{grid-column:span 3}.wide{grid-column:span 8}.side{grid-column:span 4}.full{grid-column:1/-1}.klabel{text-transform:uppercase;color:var(--muted);font-size:10px;letter-spacing:.09em}.kvalue{font-size:29px;font-weight:800;margin:9px 0 4px}.delta{font-size:11px;color:var(--green)}.warn{color:var(--gold)}
+.tabs{display:flex;gap:7px;margin:14px 0;flex-wrap:wrap}.tab{font-size:11px;color:var(--muted)}.tab.active{color:var(--cyan);border-color:var(--cyan);background:#12364d}
+.ai-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.ai{background:#0b1829;border:1px solid var(--line);border-radius:11px;padding:12px}.ai .icon{font-size:22px}.ai h3{font-size:13px;margin:8px 0 5px}.ai p{color:var(--muted);font-size:11px;line-height:1.45;margin:0 0 10px}.badge{display:inline-block;border-radius:20px;padding:4px 7px;font-size:10px;color:var(--green);background:#123b36}.blue{color:var(--cyan);background:#12354b}.gold{color:var(--gold);background:#433619}
+.chart{height:205px;display:flex;align-items:end;gap:13px;border-bottom:1px solid var(--line);padding:8px}.barwrap{height:100%;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:6px}.bar{width:100%;max-width:44px;min-height:7px;background:linear-gradient(var(--cyan),#2865ae);border-radius:6px 6px 0 0}.bar.green{background:linear-gradient(var(--green),#218b70)}.bar.gold{background:linear-gradient(var(--gold),#bb702b)}.barlabel,.barvalue{font-size:10px;color:var(--muted)}.barvalue{color:var(--text)}
+.readiness{display:flex;gap:18px;align-items:center;margin-top:18px}.ring{width:125px;height:125px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) 0 82%,#2a3c53 82%);position:relative;flex:none}.ring:after{content:"";position:absolute;inset:12px;background:var(--card);border-radius:50%}.ring strong{z-index:1;font-size:22px}.states{width:100%;display:grid;gap:10px}.state{display:grid;grid-template-columns:70px 1fr 30px;gap:7px;align-items:center;font-size:11px}.track{height:7px;background:#2a3c53;border-radius:8px;overflow:hidden}.fill{height:100%;background:var(--green)}.fill.gold{background:var(--gold)}.fill.red{background:var(--red)}.score{text-align:right;font-weight:bold}
+.meter{margin-top:17px}.mtop{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px}.mtrack{height:9px;background:#2b3d54;border-radius:9px;overflow:hidden}.mfill{height:100%;background:linear-gradient(90deg,var(--red),var(--gold),var(--green))}
+table{width:100%;border-collapse:collapse;font-size:11px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #213651}th{color:var(--muted);font-weight:500}.good{color:var(--green)}.caution{color:var(--gold)}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.phase{border-left:3px solid var(--cyan);padding:9px 11px;background:#0d1b2e;border-radius:0 8px 8px 0}.phase:nth-child(2){border-color:var(--purple)}.phase:nth-child(3){border-color:var(--gold)}.phase:nth-child(4){border-color:var(--green)}.phase b{font-size:12px}.phase p{color:var(--muted);font-size:11px;line-height:1.4;margin:7px 0 0}.foot{color:var(--muted);font-size:10px;text-align:right;margin-top:14px}
+.state-detail{margin-top:17px;padding:13px;border:1px solid var(--line);border-radius:11px;background:#0b1829}.state-detail h3{margin:0 0 7px;font-size:14px}.state-detail p{color:var(--muted);font-size:11px;line-height:1.45;margin:6px 0}.state-detail strong{color:var(--text)}
+@media(max-width:950px){.kpi{grid-column:span 6}.wide,.side{grid-column:1/-1}.ai-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.app{padding:13px}header{display:block}.actions{margin-top:14px;flex-wrap:wrap}.kpi{grid-column:1/-1}.ai-grid,.timeline{grid-template-columns:1fr}.readiness{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="logo">QB</div><div><h1>QuickBite Expansion Command Center</h1><div class="sub">Board dashboard · Matthew Coppa · November 2026</div></div></div>
+  <div class="actions">
+    <span class="status" id="status">● Research integrated</span>
+    <select id="stateSelect" onchange="showState(this.value)">
+      <option value="all">All states</option>
+      <option value="tx">Texas</option>
+      <option value="fl">Florida</option>
+      <option value="ca">California</option>
+    </select>
+    <button onclick="notes()">Decision notes</button>
+  </div>
+</header>
+
+<div class="grid">
+<div class="card kpi"><div class="klabel">DoorDash FY25 revenue</div><div class="kvalue">$13.717B</div><div class="delta">▲ 27.9% YoY · 5.3% GAAP operating margin</div></div>
+<div class="card kpi"><div class="klabel">Uber Delivery FY25 revenue</div><div class="kvalue">$17.248B</div><div class="delta">▲ 25.0% YoY · $3.572B segment EBITDA</div></div>
+<div class="card kpi"><div class="klabel">Best launch state</div><div class="kvalue" id="bestState">Texas</div><div class="delta" id="bestStateNote">4.1 / 5 business-friendliness score</div></div>
+<div class="card kpi"><div class="klabel">Strategic posture</div><div class="kvalue" id="posture">Pilot</div><div class="delta warn" id="postureNote">Merchant software + partner logistics</div></div>
+
+<div class="card wide">
+<h2>AI Strategy Panel</h2><div class="desc">Homework 1 findings translated into recommended business uses.</div>
+<div class="tabs"><button class="tab active" onclick="filterAI('all',this)">All</button><button class="tab" onclick="filterAI('math',this)">Analysis</button><button class="tab" onclick="filterAI('image',this)">Images</button><button class="tab" onclick="filterAI('code',this)">Research & code</button></div>
+<div class="ai-grid">
+<div class="ai" data-type="math"><div class="icon">∑</div><h3>Quantitative analysis</h3><p>ChatGPT was effective for household penetration, percentage calculations, and explaining assumptions. Verify externally before using estimates.</p><span class="badge">Recommended · ChatGPT</span></div>
+<div class="ai" data-type="image"><div class="icon">◉</div><h3>Visual analysis</h3><p>Claude was strong for image-selection reasoning and identifying relevant visual elements, with human review still required.</p><span class="badge blue">Recommended · Claude</span></div>
+<div class="ai" data-type="code"><div class="icon">⌘</div><h3>Research & coding</h3><p>Gemini was useful for broad research and code-related work, but sources and legal claims must be checked against primary materials.</p><span class="badge gold">Use with verification</span></div>
+<div class="ai" data-type="math"><div class="icon">✓</div><h3>Governance rule</h3><p>AI should support analysis, not replace judgment: validate calculations, cite sources, and retain a human approval checkpoint.</p><span class="badge blue">Required control</span></div>
+</div></div>
+
+<div class="card side">
+<h2>Market Opportunity Meter</h2><div class="desc">Financial due diligence points to scale, but not a consumer discount war.</div>
+<div class="meter"><div class="mtop"><span>Industry growth</span><b>87</b></div><div class="mtrack"><div class="mfill" style="width:87%"></div></div></div>
+<div class="meter"><div class="mtop"><span>Advertising upside</span><b>82</b></div><div class="mtrack"><div class="mfill" style="width:82%"></div></div></div>
+<div class="meter"><div class="mtop"><span>Merchant SaaS fit</span><b>79</b></div><div class="mtrack"><div class="mfill" style="width:79%"></div></div></div>
+<div class="meter"><div class="mtop"><span>Promo-war risk</span><b>91</b></div><div class="mtrack"><div class="mfill" style="width:91%"></div></div></div>
+<p class="desc" style="margin-top:16px">Recommendation: build merchant advertising and white-label ordering tools; use partner logistics for overflow.</p>
+</div>
+
+<div class="card wide">
+<h2>Competitive Financial Trajectory</h2><div class="desc">Revenue figures from Homework 3, $ billions.</div>
+<div class="chart">
+<div class="barwrap"><span class="barvalue">8.64</span><div class="bar" style="height:47%"></div><span class="barlabel">DoorDash FY23</span></div>
+<div class="barwrap"><span class="barvalue">10.72</span><div class="bar" style="height:59%"></div><span class="barlabel">DoorDash FY24</span></div>
+<div class="barwrap"><span class="barvalue">13.72</span><div class="bar green" style="height:76%"></div><span class="barlabel">DoorDash FY25</span></div>
+<div class="barwrap"><span class="barvalue">12.20</span><div class="bar gold" style="height:67%"></div><span class="barlabel">Uber FY23</span></div>
+<div class="barwrap"><span class="barvalue">13.80</span><div class="bar gold" style="height:76%"></div><span class="barlabel">Uber FY24</span></div>
+<div class="barwrap"><span class="barvalue">17.25</span><div class="bar green" style="height:95%"></div><span class="barlabel">Uber FY25</span></div>
+</div></div>
+
+<div class="card side">
+<h2>Expansion Readiness Gauge</h2><div class="desc">Select a state to view its specific recommendation.</div>
+<div class="readiness">
+<div class="ring" id="ring"><strong id="ringText">Texas</strong></div>
+<div class="states">
+<div class="state"><span>Texas</span><div class="track"><div class="fill" style="width:82%"></div></div><span class="score">4.1</span></div>
+<div class="state"><span>Florida</span><div class="track"><div class="fill gold" style="width:60%"></div></div><span class="score">3.0</span></div>
+<div class="state"><span>California</span><div class="track"><div class="fill red" style="width:42%"></div></div><span class="score">2.1</span></div>
+</div></div>
+<div class="state-detail" id="stateDetail">
+<h3>Texas · Recommended first launch</h3>
+<p><strong>Score:</strong> 4.1 / 5 business-friendliness</p>
+<p><strong>Why:</strong> Clearer direction-and-control framework, no-fee sales-tax permit, and manageable checkout configuration.</p>
+<p><strong>90-day action:</strong> Choose one pilot city, lock the worker model, onboard restaurants, and configure state/local taxes.</p>
+</div>
+</div>
+
+<div class="card full">
+<h2>Board Recommendation Hub</h2><div class="desc">Integrated actions from Homework 1, 3, and 4.</div>
+<table><thead><tr><th>#</th><th>Action</th><th>Why it matters</th><th>Timing</th><th>Decision</th></tr></thead>
+<tbody>
+<tr><td>01</td><td>Launch one controlled Texas pilot</td><td>Highest regulatory readiness at 4.1/5; validate permits, worker model, taxes, and driver coverage.</td><td>0–90 days</td><td class="good">GO</td></tr>
+<tr><td>02</td><td>Shift investment from consumer promos to merchant SaaS and ads</td><td>DoorDash and Uber show that advertising, software, batching, and scale drive profitability.</td><td>0–120 days</td><td class="good">GO</td></tr>
+<tr><td>03</td><td>Use partner logistics for overflow</td><td>QuickBite should avoid a direct discount war against DashPass and Uber One ecosystems.</td><td>During pilot</td><td class="good">GO</td></tr>
+<tr><td>04</td><td>Validate Florida before entry; hold California</td><td>Florida has medium implementation burden; California has the highest classification and compliance exposure.</td><td>90–180 days</td><td class="caution">GATED</td></tr>
+<tr><td>05</td><td>Install AI verification controls</td><td>AI accelerates extraction and analysis but can misclassify metrics or misread legal/financial claims.</td><td>Immediate</td><td class="caution">REQUIRED</td></tr>
+</tbody></table>
+</div>
+
+<div class="card full">
+<h2>Implementation Timeline</h2><div class="desc">Recommended sequence for executive execution.</div>
+<div class="timeline">
+<div class="phase"><b>1 · Validate</b><p>Recheck SEC figures, state rules, permits, insurance, and the worker-classification model.</p></div>
+<div class="phase"><b>2 · Pilot Texas</b><p>Select one city, onboard restaurants, configure taxes, and document driver controls.</p></div>
+<div class="phase"><b>3 · Monetize</b><p>Launch sponsored listings, co-funded promotions, and low-commission white-label ordering.</p></div>
+<div class="phase"><b>4 · Scale selectively</b><p>Expand only after margin and reliability thresholds are met; reassess Florida and California separately.</p></div>
+</div></div>
+</div>
+<div class="foot">Sources integrated: Homework 1 AI Platform Comparison Matrix · Homework 3 Financial Due Diligence Report · Homework 4 Regulatory Impact Analysis · Screening analysis, not legal advice.</div>
+</div>
+
+<script>
+const states={
+all:{name:"All states",score:"Texas",status:"● Research integrated",best:"Texas",note:"4.1 / 5 business-friendliness score",posture:"Pilot",postureNote:"Merchant software + partner logistics",title:"Texas · Recommended first launch",html:"<p><strong>Recommendation:</strong> Texas is the first-launch state. Florida should be validated next, while California remains on hold.</p><p><strong>Board action:</strong> Approve a controlled Texas pilot and require state-specific reviews before expansion.</p>"},
+tx:{name:"Texas",score:"Texas",status:"● Texas pilot selected",best:"Texas",note:"4.1 / 5 business-friendliness score",posture:"Launch",postureNote:"Proceed with controlled pilot",title:"Texas · Recommended first launch",html:"<p><strong>Score:</strong> 4.1 / 5 business-friendliness</p><p><strong>Why:</strong> Clearer direction-and-control framework, no-fee sales-tax permit, and manageable checkout configuration.</p><p><strong>90-day action:</strong> Choose one pilot city, lock the worker model, onboard restaurants, and configure state/local taxes.</p>"},
+fl:{name:"Florida",score:"Florida",status:"● Florida validation selected",best:"Florida",note:"3.0 / 5 business-friendliness score",posture:"Validate",postureNote:"Medium operating burden · gated entry",title:"Florida · Second-wave validation",html:"<p><strong>Score:</strong> 3.0 / 5 business-friendliness</p><p><strong>Why:</strong> Florida requires a formal food-service licensing process involving plan review and inspection. Worker classification remains a meaningful risk.</p><p><strong>Next action:</strong> Confirm DBPR licensing, local permits, tax treatment of delivery charges, and restaurant compliance requirements before entry.</p>"},
+ca:{name:"California",score:"California",status:"● California hold selected",best:"Texas",note:"California score: 2.1 / 5",posture:"Hold",postureNote:"Highest classification and compliance exposure",title:"California · Regulatory hold",html:"<p><strong>Score:</strong> 2.1 / 5 business-friendliness</p><p><strong>Why:</strong> The ABC test creates high employee-status exposure, with additional food-platform, local permit, and tax complexity.</p><p><strong>Next action:</strong> Do not scale until a state-specific classification memo, legal review, insurance review, and local compliance plan are complete.</p>"}
+};
+function showState(v){
+ const s=states[v];
+ document.getElementById("status").textContent=s.status;
+ document.getElementById("bestState").textContent=s.best;
+ document.getElementById("bestStateNote").textContent=s.note;
+ document.getElementById("posture").textContent=s.posture;
+ document.getElementById("postureNote").textContent=s.postureNote;
+ document.getElementById("ringText").textContent=s.score;
+ document.getElementById("stateDetail").innerHTML="<h3>"+s.title+"</h3>"+s.html;
+}
+function filterAI(type,btn){document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));btn.classList.add("active");document.querySelectorAll(".ai").forEach(x=>x.style.display=type==="all"||x.dataset.type===type?"block":"none")}
+function notes(){let n=document.getElementById("notes");if(n){n.remove();return}n=document.createElement("div");n.id="notes";n.style="position:fixed;right:20px;top:78px;width:310px;background:#142945;border:1px solid #36d7ff;border-radius:13px;padding:16px;box-shadow:0 12px 35px #0009;z-index:10;font-size:12px;line-height:1.5";n.innerHTML="<b style='color:#36d7ff'>Board decision notes</b><p>Approve Texas as the first controlled market. Fund merchant advertising and white-label tools. Require source validation, legal review, and human approval for AI-assisted decisions.</p><button onclick='this.parentElement.remove()'>Close</button>";document.body.appendChild(n)}
+</script>
+</body>
+</html>
